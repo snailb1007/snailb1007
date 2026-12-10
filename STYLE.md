@@ -22,6 +22,7 @@ Quy tắc cho `README.md` của profile. Mục tiêu: người đọc tin vì ki
 1–2 câu: làm gì, ở đâu, xây loại thứ gì.
 
 ## Projects        ← tối đa 4 dòng, mỗi dòng theo mẫu bên dưới
+## Contributions   ← tự sinh, không sửa tay (xem bên dưới)
 ## Stack           ← một dòng, chỉ công nghệ đã dùng trong dự án ở trên
 ```
 
@@ -30,6 +31,17 @@ Mẫu một dòng dự án:
 ```
 - **[Tên](link)**: <làm gì, cho ai, một câu>. <Stack>. *<Trạng thái>.*
 ```
+
+## Mục Contributions (tự động)
+
+Nội dung giữa `<!-- contributions:start -->` và `<!-- contributions:end -->` do `scripts/update_contributions.py` sinh ra. Workflow `.github/workflows/update-contributions.yml` chạy script mỗi ngày lúc 08:00 giờ Việt Nam; muốn chạy ngay thì vào tab Actions → Update contributions → Run workflow.
+
+- Nguồn: PR và issue bạn mở ở repo **không phải của bạn**, chỉ dữ liệu public.
+- Thứ tự: PR trước, issue sau. Trong mỗi nhóm, mục đã được chấp nhận (PR merged, issue closed as completed) đứng trước mục đang mở, sau đó xếp theo số sao của dự án, cuối cùng là mới nhất trước.
+- Tự bỏ: PR đóng mà không merge, issue đóng với lý do not planned hoặc duplicate.
+- Giới hạn: 10 PR, 5 issue; nhiều hơn thì thêm link "All …".
+- Muốn ẩn một repo: thêm `"owner/repo"` vào `EXCLUDE_REPOS` trong script.
+- Không sửa tay phần giữa hai marker, lần chạy sau sẽ ghi đè.
 
 ## Khi nào một dự án được vào README
 
